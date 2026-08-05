@@ -11,6 +11,8 @@ const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildVoiceStates,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
   ],
 });
 
@@ -22,11 +24,11 @@ async function loadCommands() {
 
   for (const file of files) {
     const command = await import(pathToFileURL(join(dir, file)).href);
-    if (!command.data || !command.execute) {
-      console.warn(`[commands] skipping ${file}: missing "data" or "execute" export`);
+    if (!command.name || !command.execute) {
+      console.warn(`[commands] skipping ${file}: missing "name" or "execute" export`);
       continue;
     }
-    client.commands.set(command.data.name, command);
+    client.commands.set(command.name, command);
   }
 }
 

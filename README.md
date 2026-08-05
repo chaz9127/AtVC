@@ -1,32 +1,37 @@
 # AtVC
 
-A Discord bot built on [discord.js](https://discord.js.org) v14.
+A Discord bot built on [discord.js](https://discord.js.org) v14. Commands are
+prefix-based, triggered with `!`.
 
 ## Setup
 
 ```bash
 npm install
-cp .env.example .env   # then fill in DISCORD_TOKEN, CLIENT_ID, GUILD_ID
-npm run deploy         # register slash commands
+cp .env.example .env   # then fill in DISCORD_TOKEN
 npm start
 ```
 
 `npm run dev` restarts the bot on file changes.
+
+## Commands
+
+| Command | Effect |
+| --- | --- |
+| `!vc` | Mentions everyone else in your current voice channel. |
 
 ## Layout
 
 ```
 src/
   index.js             client bootstrap, loads commands + events
-  deploy-commands.js   registers slash commands with Discord
-  commands/            one file per slash command
+  commands/            one file per command
   events/              one file per gateway event
 ```
 
 ## Adding a command
 
-Create `src/commands/<name>.js` exporting `data` (a `SlashCommandBuilder`) and
-`execute(interaction)`, then run `npm run deploy`.
+Create `src/commands/<name>.js` exporting `name` (the trigger, without the `!`)
+and `execute(message, args)`.
 
 ## Adding an event
 
@@ -35,8 +40,8 @@ Create `src/events/<name>.js` exporting `name` (an `Events.*` value),
 
 ## Notes
 
-- Enabled intents: `Guilds`, `GuildVoiceStates`. Add more in `src/index.js` if
-  a feature needs them (privileged intents also require toggling in the
-  Developer Portal).
-- `GUILD_ID` registers commands to a single guild, which updates instantly.
-  Leave it blank to register globally (propagation can take up to an hour).
+- Enabled intents: `Guilds`, `GuildVoiceStates`, `GuildMessages`,
+  `MessageContent`. **`MessageContent` is privileged** — it must also be
+  toggled on in the Developer Portal under Bot → Privileged Gateway Intents,
+  or the bot will fail to log in with `Used disallowed intents`.
+- The `!` prefix is set in `src/events/messageCreate.js`.
