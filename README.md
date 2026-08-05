@@ -18,6 +18,11 @@ npm start
 | Command | Effect |
 | --- | --- |
 | `!vc` | Mentions everyone else in your current voice channel. |
+| `!vc <note>` | Same, with your note appended: `@alice @bob hello there`. |
+
+Rate limited to once per 10 seconds per user. A command opts in by exporting
+`cooldown` (in seconds); the dispatcher in `src/events/messageCreate.js`
+enforces it and warns once per window.
 
 ## Layout
 

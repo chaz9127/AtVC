@@ -1,5 +1,6 @@
 export const name = 'vc';
 export const description = 'Ping everyone else in your current voice channel.';
+export const cooldown = 10; // seconds, per user
 
 const MAX_CONTENT = 2000;
 
