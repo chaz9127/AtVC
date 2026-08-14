@@ -1,6 +1,6 @@
 import { Events } from 'discord.js';
 
-const PREFIX = '!';
+const PREFIXES = ['!', '-'];
 
 // `${command}:${userId}` -> { expires, warned }
 const cooldowns = new Map();
@@ -9,9 +9,10 @@ export const name = Events.MessageCreate;
 
 export async function execute(message) {
   if (message.author.bot || !message.inGuild()) return;
-  if (!message.content.startsWith(PREFIX)) return;
+  const prefix = PREFIXES.find((p) => message.content.startsWith(p));
+  if (!prefix) return;
 
-  const [commandName, ...args] = message.content.slice(PREFIX.length).trim().split(/\s+/);
+  const [commandName, ...args] = message.content.slice(prefix.length).trim().split(/\s+/);
   const command = message.client.commands.get(commandName.toLowerCase());
   if (!command) return;
 
@@ -26,7 +27,7 @@ export async function execute(message) {
         entry.warned = true;
         const seconds = Math.ceil((entry.expires - now) / 1000);
         await message.reply({
-          content: `Slow down — try \`${PREFIX}${command.name}\` again in ${seconds}s.`,
+          content: `Slow down — try \`${prefix}${command.name}\` again in ${seconds}s.`,
           allowedMentions: { parse: [] },
         });
       }
